@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login — Saúde e Forma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+<h1>Entrar</h1>
+
+
+<form id="formLogin" action="login.php" method="post">
+<label for="email">E-mail</label>
+<input type="email" id="email" name="email" required>
+
+
+<label for="senha">Senha</label>
+<input type="password" id="senha" name="senha" required>
+
+
+<button type="submit">Entrar</button>
+
+
+<div class="msg">
+<?php if (!empty($_GET['msg'])) echo htmlspecialchars($_GET['msg']); ?>
+</div>
+</form>
+
+
+<p class="small">Ainda não tem conta? <a href="register.html">Cadastre-se</a></p>
+</main>
+</body>
+</html>

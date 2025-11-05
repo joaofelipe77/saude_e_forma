@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços — Saúde e Forma</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    header {
+      background: #000000;
+      padding: 1rem 0;
+    }
+
+    header .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    header .logo {
+      background: #ff0318;
+      color: #fff;
+      padding: 0.5rem;
+      margin-right: 0.5rem;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+
+    nav ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ff0318;
+    }
+
+    h1 {
+      margin: 2rem 0 1rem;
+      font-size: 2rem;
+      text-align: center;
+      color: #000;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* Cards de serviços */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      max-width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      color: #ff0318;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    /* Rodapé */
+    footer {
+      background: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 2rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="Home.html">
+        <div class="logo">SF</div>
+        <span>Saúde e Forma</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="servicos.html" class="active">Serviços</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="horario.html">Horários</a></li>
+          <li><a href="register.html" class="btn">Cadastrar</a></li>
+          <li><a href="login.html" class="btn">Entrar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+    <h1>Nossos Produtos & Serviços</h1>
+    <p>Confira os principais suplementos e serviços oferecidos pela <strong>Saúde e Forma</strong> para ajudar você a alcançar seus objetivos.</p>
+
+    <section class="grid">
+      <div class="card">
+        <img src="imagem/wheypote.webp" alt="Pote de whey protein">
+        <h3>Whey Protein</h3>
+        <p>Oferecemos whey protein de alta qualidade para ganho de massa muscular e recuperação pós-treino.</p>
+      </div>
+
+      <div class="card">
+        <img src="imagem/creatinapote.webp" alt="Pote de creatina">
+        <h3>Creatina</h3>
+        <p>Produto ideal para aumentar a força, resistência e desempenho físico durante os treinos intensos.</p>
+      </div>
+
+      <div class="card">
+        <img src="imagem/termogenico.webp" alt="Suplemento termogênico">
+        <h3>Termogênicos</h3>
+        <p>Auxiliam na queima de gordura, aceleram o metabolismo e aumentam a disposição no dia a dia.</p>
+      </div>
+
+      <div class="card">
+        <img src="imagem/viraminicomineral.webp" alt="Frascos de vitaminas e minerais">
+        <h3>Vitaminas & Minerais</h3>
+        <p>Complemente sua dieta com vitaminas e minerais essenciais para saúde, energia e bem-estar.</p>
+      </div>
+
+      <div class="card">
+        <img src="imagem/atendimento.webp" alt="Pessoa recebendo atendimento">
+        <h3>Atendimento Personalizado</h3>
+        <p>Nossa equipe oferece orientação para indicar os produtos mais adequados ao seu perfil e objetivo.</p>
+      </div>
+
+      <div class="card">
+        <img src="imagem/planos.webp" alt="Pessoa montando plano de suplementação">
+        <h3>Planos de Suplementação</h3>
+        <p>Montamos um plano de suplementação de acordo com suas metas e rotina de treinos.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer">
+      <p>© <span id="year"></span> Saúde e Forma Suplementos & Fitness</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

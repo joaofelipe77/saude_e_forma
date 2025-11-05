@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobre — Saúde e Forma Suplementos & Fitness</title>
+  <meta name="description" content="Conheça a história, missão, valores e equipe da Saúde e Forma — loja de suplementos em Canoinhas (SC). Whey, creatina e mais, com procedência e atendimento humano." />
+  <style>
+    :root {
+      --primary: #ff0318;
+      --black: #000000;
+      --white: #ffffff;
+      --muted: #f6f6f6;
+      --text: #1a1a1a;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.5;
+    }
+
+    /* Acessibilidade */
+    .skip-link{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden; z-index:1000;
+    }
+    .skip-link:focus{ left:10px; top:10px; width:auto; height:auto; background:var(--primary); color:#fff; padding:8px 12px; border-radius:8px; }
+
+    /* Header / Nav (mesmo estilo do Home) */
+    header { position: sticky; top: 0; z-index: 50; background: var(--black); color: var(--white); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand { display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit; }
+    .logo { width: 40px; height: 40px; border-radius: 999px; background: var(--primary); display:grid; place-items:center; font-weight:900; }
+    .brand span { font-weight: 800; letter-spacing: .2px; }
+    nav a { color: var(--white); text-decoration: none; margin-left: 18px; font-weight: 600; opacity:.9; transition: opacity .2s ease; }
+    nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    nav a.active { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+
+    main { display:block; }
+
+    /* Hero */
+    .hero { background: linear-gradient(180deg, rgba(255,3,24,.06), transparent 60%); }
+    .hero-inner { display:grid; grid-template-columns: 1.1fr .9fr; gap: 28px; padding: 42px 0 28px; align-items: center; }
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 14px 0 10px; }
+    .subtitle { font-size: 16px; opacity: .85; max-width: 64ch; }
+    .hero-card { background: var(--white); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .hero-img { width: 100%; border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; border: 6px solid var(--white); box-shadow: var(--shadow); }
+
+    /* Seções */
+    section { padding: 42px 0; }
+    .section-title { display:flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .section-title h2 { margin: 0; font-size: clamp(22px, 3vw, 32px); }
+    .grid { display:grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card { background: var(--white); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .card h3 { margin-top: 0; }
+
+    .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi { background: var(--muted); border-radius: var(--radius); padding: 16px; text-align:center; }
+    .kpi strong { font-size: clamp(20px, 4vw, 28px); display:block; }
+
+    .values { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .value { background: var(--muted); border-radius: var(--radius); padding: 16px; }
+
+    .timeline { border-left: 3px solid var(--primary); padding-left: 16px; display:grid; gap: 12px; }
+    .timeline .item { position:relative; }
+    .timeline .item::before { content:""; position:absolute; left: -9px; top: 6px; width: 12px; height: 12px; background: var(--primary); border-radius: 999px; box-shadow: 0 0 0 3px rgba(255,3,24,.2); }
+
+    .team { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .member { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden; }
+    .member img { width:100%; height: 220px; object-fit: cover; display:block; }
+    .member .body { padding: 12px 14px; }
+    .member .tags { display:flex; gap:8px; flex-wrap:wrap; }
+    .tag { font-size: 12px; padding: 6px 10px; background: var(--muted); border-radius: 999px; }
+
+    details { background: var(--muted); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
+    summary { cursor:pointer; font-weight: 700; }
+    summary::marker { color: var(--primary); }
+
+    .list { padding-left: 18px; }
+
+    /* Footer */
+    footer { background: var(--black); color: var(--white); margin-top: 40px; }
+    .footer-inner { display:grid; grid-template-columns: 1.2fr .8fr; gap: 18px; padding: 28px 0; }
+    .footer a { color: var(--white); text-decoration: none; }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .hero-inner, .footer-inner, .grid-3, .values, .team, .kpis { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header>
+    <div class="container nav" role="navigation" aria-label="principal">
+      <a class="brand" href="Home.html" aria-label="Voltar para a Home">
+        <div class="logo" aria-hidden="true">SF</div>
+        <span>Saúde e Forma</span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="sobre.html" class="active">Sobre</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="contato.html">Contato</a>
+        <a href="horario.html">Horários</a>
+        <a href="register.html" class="btn">Cadastrar</a>
+        <a href="login.html" class="btn">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO SOBRE -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Quem somos</h1>
+          <p class="subtitle">Somos a <strong>Saúde e Forma Suplementos & Fitness</strong>, loja de Canoinhas (SC) focada em oferecer whey, creatina e uma curadoria completa de suplementos com procedência, preço justo e atendimento humano.</p>
+        </div>
+        <div class="hero-card">
+          <img class="hero-img" src="imagem/estoque.png" alt="Foto ilustrativa do interior de uma loja de suplementos" />
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSÃO VISÃO VALORES + KPIs -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Missão, Visão e Valores</h2></div>
+        <div class="values">
+          <div class="value">
+            <h3>Missão</h3>
+            <p>Empoderar pessoas de Canoinhas e região a alcançarem seus objetivos de saúde e performance com <em>suplementos confiáveis</em> e orientação clara.</p>
+          </div>
+          <div class="value">
+            <h3>Visão</h3>
+            <p>Ser a loja referência em <strong>atendimento consultivo</strong> e seleção de marcas, unindo preço justo e experiência acolhedora.</p>
+          </div>
+          <div class="value">
+            <h3>Valores</h3>
+            <ul class="list">
+              <li>Transparência e respeito</li>
+              <li>Qualidade e segurança do consumidor</li>
+              <li>Compromisso com resultados reais</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kpis" style="margin-top:16px">
+          <div class="kpi"><strong>5k+</strong> clientes atendidos</div>
+          <div class="kpi"><strong>50+</strong> marcas parceiras</div>
+          <div class="kpi"><strong>2018</strong> desde</div>
+          <div class="kpi"><strong>24h</strong> retirada rápida</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRIA / LINHA DO TEMPO -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Nossa história</h2></div>
+        <div class="timeline">
+          <div class="item"><h3>2018 — Abertura</h3><p>Nascemos no Centro de Canoinhas para aproximar você das melhores marcas de suplementos com atendimento próximo e humano.</p></div>
+          <div class="item"><h3>2020 — Entregas locais</h3><p>Passamos a oferecer entrega rápida na região e retirada na loja no mesmo dia.</p></div>
+          <div class="item"><h3>2022 — Mais mix de produtos</h3><p>Ampliamos o portfólio com vitaminas, snacks proteicos e acessórios fitness.</p></div>
+          <div class="item"><h3>2024 — Experiência aprimorada</h3><p>Modernizamos a vitrine e criamos atendimento consultivo para iniciantes e avançados.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALIDADE E PROCEDÊNCIA -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Qualidade & Procedência</h2></div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Como garantimos segurança</h3>
+            <ul class="list">
+              <li>Produtos com nota fiscal e fornecedores oficiais.</li>
+              <li>Lotes rastreáveis e embalagens lacradas.</li>
+              <li>Armazenamento adequado, longe de calor e umidade.</li>
+              <li>Orientações claras de uso e conservação.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Marcas parceiras</h3>
+            <p>Trabalhamos com marcas nacionais e importadas reconhecidas pela comunidade fitness. Se você tem preferência, fale com a gente — buscamos sob encomenda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Nosso time</h2></div>
+        <div class="team">
+          <article class="member">
+            <img src="imagem/mulher.webp" alt="Foto de Ana Martins, consultora de suplementos" />
+            <div class="body">
+              <h3>Ana Martins</h3>
+              <p>Consultora de suplementos • Atendimento personalizado e introdução para iniciantes.</p>
+              <div class="tags"><span class="tag">Whey</span><span class="tag">Vitaminas</span><span class="tag">Rotina</span></div>
+            </div>
+          </article>
+          <article class="member">
+            <img src="imagem/homen.webp" alt="Foto de Lucas Prado, especialista em performance" />
+            <div class="body">
+              <h3>Lucas Prado</h3>
+              <p>Performance • Auxilia na escolha de creatinas e estratégias para força.</p>
+              <div class="tags"><span class="tag">Creatina</span><span class="tag">Força</span><span class="tag">Acessórios</span></div>
+            </div>
+          </article>
+          <article class="member">
+            <img src="imagem/mulher2.webp" alt="Foto de Mariana Souza, parceria de nutrição" />
+            <div class="body">
+              <h3>Mariana Souza</h3>
+              <p>Parceria em nutrição* • Consultas sob indicação e agendamento.</p>
+              <div class="tags"><span class="tag">Nutrição</span><span class="tag">Metas</span><span class="tag">Bem-estar</span></div>
+              <p style="font-size:12px; opacity:.75; margin-top:8px">* Atuação independente, mediante agendamento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Dúvidas frequentes</h2></div>
+        <div class="grid" style="gap:12px">
+          <details><summary>Whey isolado x concentrado: qual escolher?</summary><p>Depende do objetivo e tolerância. Isolado tem menos carboidratos e lactose; concentrado costuma ter melhor custo-benefício. Podemos ajudar a escolher na loja.</p></details>
+          <details><summary>Creatina retém líquido?</summary><p>A creatina aumenta a hidratação intracelular muscular (bom para performance). O efeito não é inchaço subcutâneo. Hidratação adequada é essencial.</p></details>
+          <details><summary>Formas de pagamento</summary><p>Aceitamos cartão, PIX e dinheiro. Consulte condições de parcelamento no caixa.</p></details>
+          <details><summary>Trocas e devoluções</summary><p>Somente produtos lacrados e com nota fiscal, dentro do prazo legal. Fale conosco para orientações.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSABILIDADE -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Responsabilidade</h2></div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Social</h3>
+            <p>Incentivamos a prática esportiva local e apoiamos pequenos eventos da região com brindes e kits de hidratação.</p>
+          </div>
+          <div class="card">
+            <h3>Ambiental</h3>
+            <p>Coletamos potes vazios para descarte consciente. Pergunte sobre nosso incentivo <em>traga seu pote</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA / ONDE ESTAMOS -->
+    <section>
+      <div class="container">
+        <div class="section-title"><h2>Onde estamos</h2></div>
+        <p>Rua Frei Menandro Kamps Kamps, 231 — Centro, Canoinhas/SC — 89460-000 • Tel: 3622-6901</p>
+        <iframe title="Mapa da loja Saúde e Forma" width="100%" height="320" style="border:0; border-radius: 12px; box-shadow: var(--shadow);"
+          loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua%20Frei%20Menandro%20Kamps%20Kamps%2C%20231%20-%20Centro%2C%20Canoinhas%20-%20SC%2C%2089460-000&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand"><div class="logo">SF</div><span>Saúde e Forma</span></div>
+        <p style="opacity:.85; max-width: 52ch;">Whey, creatina e mais suplementos com procedência. Sua performance com segurança e preço justo.</p>
+      </div>
+      <div>
+        <p><strong>Endereço</strong><br>Rua Frei Menandro Kamps Kamps, 231 - Centro, Canoinhas - SC, 89460-000</p>
+        <p><strong>Telefone</strong><br>3622-6901</p>
+      </div>
+    </div>
+    <div style="background: #0a0a0a;">
+      <div class="container" style="padding: 14px 0; display:flex; justify-content: space-between; align-items:center; font-size: 14px; opacity:.9">
+        <span>© <span id="year"></span> Saúde e Forma Suplementos & Fitness</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- SEO Local (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportingGoodsStore",
+    "name": "Saúde e Forma Suplementos & Fitness",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Frei Menandro Kamps Kamps, 231",
+      "addressLocality": "Canoinhas",
+      "addressRegion": "SC",
+      "postalCode": "89460-000",
+      "addressCountry": "BR"
+    },
+    "telephone": "3622-6901"
+  }
+  </script>
+</body>
+</html>
